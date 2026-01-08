@@ -1,18 +1,13 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="th">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><?php echo $title ?? 'Register'; ?> - <?php echo SITE_NAME; ?></title>
+    <title><?php echo $title ?? 'ลงทะเบียน'; ?> - <?php echo SITE_NAME; ?></title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             min-height: 100vh;
             display: flex;
@@ -21,87 +16,33 @@
             padding: 20px;
         }
 
-        .container {
+        .register-container {
             background: white;
             padding: 40px;
             border-radius: 10px;
             box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
             width: 100%;
-            max-width: 400px;
+            max-width: 500px;
         }
 
-        h1 {
+        .register-title {
             text-align: center;
             color: #333;
             margin-bottom: 30px;
-        }
-
-        .form-group {
-            margin-bottom: 20px;
-        }
-
-        label {
-            display: block;
-            margin-bottom: 5px;
-            color: #555;
-            font-weight: 500;
-        }
-
-        input[type="text"],
-        input[type="email"],
-        input[type="password"] {
-            width: 100%;
-            padding: 12px;
-            border: 1px solid #ddd;
-            border-radius: 5px;
-            font-size: 14px;
-            transition: border-color 0.3s;
-        }
-
-        input[type="text"]:focus,
-        input[type="email"]:focus,
-        input[type="password"]:focus {
-            outline: none;
-            border-color: #667eea;
-        }
-
-        button {
-            width: 100%;
-            padding: 12px;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            border: none;
-            border-radius: 5px;
-            font-size: 16px;
             font-weight: 600;
-            cursor: pointer;
-            transition: transform 0.2s;
         }
 
-        button:hover {
+        .btn-register {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            padding: 12px;
+            font-weight: 600;
+        }
+
+        .btn-register:hover {
+            background: linear-gradient(135deg, #5568d3 0%, #6a3f8f 100%);
             transform: translateY(-2px);
-        }
-
-        button:active {
-            transform: translateY(0);
-        }
-
-        .error {
-            background: #fee;
-            color: #c33;
-            padding: 10px;
-            border-radius: 5px;
-            margin-bottom: 20px;
-            border-left: 4px solid #c33;
-        }
-
-        .success {
-            background: #efe;
-            color: #3c3;
-            padding: 10px;
-            border-radius: 5px;
-            margin-bottom: 20px;
-            border-left: 4px solid #3c3;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
         }
 
         .links {
@@ -120,22 +61,27 @@
     </style>
 </head>
 <body>
-    <div class="container">
-        <h1>Register</h1>
+    <div class="register-container">
+        <h1 class="register-title">ลงทะเบียนผู้ใช้</h1>
 
         <?php if (!empty($error)): ?>
-            <div class="error"><?php echo $error; ?></div>
+            <div class="alert alert-danger" role="alert">
+                <?php echo $error; ?>
+            </div>
         <?php endif; ?>
 
         <?php if (!empty($success)): ?>
-            <div class="success"><?php echo $success; ?></div>
+            <div class="alert alert-success" role="alert">
+                <?php echo $success; ?>
+            </div>
         <?php endif; ?>
 
         <form action="<?php echo BASE_URL; ?>/auth/register" method="POST">
-            <div class="form-group">
-                <label for="username">Username</label>
+            <div class="mb-3">
+                <label for="username" class="form-label">ชื่อผู้ใช้</label>
                 <input
                     type="text"
+                    class="form-control"
                     id="username"
                     name="username"
                     value="<?php echo $username ?? ''; ?>"
@@ -144,43 +90,53 @@
                 >
             </div>
 
-            <div class="form-group">
-                <label for="email">Email</label>
+            <div class="mb-3">
+                <label for="email" class="form-label">อีเมล</label>
                 <input
                     type="email"
+                    class="form-control"
                     id="email"
                     name="email"
                     value="<?php echo $email ?? ''; ?>"
                     required
+                    placeholder="example@email.com"
                 >
             </div>
 
-            <div class="form-group">
-                <label for="password">Password</label>
+            <div class="mb-3">
+                <label for="password" class="form-label">รหัสผ่าน</label>
                 <input
                     type="password"
+                    class="form-control"
                     id="password"
                     name="password"
                     required
                 >
+                <div class="form-text">รหัสผ่านต้องมีอย่างน้อย 6 ตัวอักษร</div>
             </div>
 
-            <div class="form-group">
-                <label for="confirm_password">Confirm Password</label>
+            <div class="mb-3">
+                <label for="confirm_password" class="form-label">ยืนยันรหัสผ่าน</label>
                 <input
                     type="password"
+                    class="form-control"
                     id="confirm_password"
                     name="confirm_password"
                     required
                 >
             </div>
 
-            <button type="submit">Register</button>
+            <div class="d-grid">
+                <button type="submit" class="btn btn-primary btn-register">ลงทะเบียน</button>
+            </div>
         </form>
 
         <div class="links">
-            <p>Already have an account? <a href="<?php echo BASE_URL; ?>/auth/login">Login here</a></p>
+            <p class="mb-0">มีบัญชีอยู่แล้ว? <a href="<?php echo BASE_URL; ?>/auth/login">เข้าสู่ระบบที่นี่</a></p>
         </div>
     </div>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

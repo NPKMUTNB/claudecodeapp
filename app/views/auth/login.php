@@ -1,95 +1,48 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="th">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><?php echo $title ?? 'Login'; ?> - <?php echo SITE_NAME; ?></title>
+    <title><?php echo $title ?? 'เข้าสู่ระบบ'; ?> - <?php echo SITE_NAME; ?></title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             min-height: 100vh;
             display: flex;
             justify-content: center;
             align-items: center;
+            padding: 20px;
         }
 
-        .container {
+        .login-container {
             background: white;
             padding: 40px;
             border-radius: 10px;
             box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
             width: 100%;
-            max-width: 400px;
+            max-width: 450px;
         }
 
-        h1 {
+        .login-title {
             text-align: center;
             color: #333;
             margin-bottom: 30px;
-        }
-
-        .form-group {
-            margin-bottom: 20px;
-        }
-
-        label {
-            display: block;
-            margin-bottom: 5px;
-            color: #555;
-            font-weight: 500;
-        }
-
-        input[type="text"],
-        input[type="password"] {
-            width: 100%;
-            padding: 12px;
-            border: 1px solid #ddd;
-            border-radius: 5px;
-            font-size: 14px;
-            transition: border-color 0.3s;
-        }
-
-        input[type="text"]:focus,
-        input[type="password"]:focus {
-            outline: none;
-            border-color: #667eea;
-        }
-
-        button {
-            width: 100%;
-            padding: 12px;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            border: none;
-            border-radius: 5px;
-            font-size: 16px;
             font-weight: 600;
-            cursor: pointer;
-            transition: transform 0.2s;
         }
 
-        button:hover {
+        .btn-login {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            padding: 12px;
+            font-weight: 600;
+        }
+
+        .btn-login:hover {
+            background: linear-gradient(135deg, #5568d3 0%, #6a3f8f 100%);
             transform: translateY(-2px);
-        }
-
-        button:active {
-            transform: translateY(0);
-        }
-
-        .error {
-            background: #fee;
-            color: #c33;
-            padding: 10px;
-            border-radius: 5px;
-            margin-bottom: 20px;
-            border-left: 4px solid #c33;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
         }
 
         .links {
@@ -108,18 +61,21 @@
     </style>
 </head>
 <body>
-    <div class="container">
-        <h1>Login</h1>
+    <div class="login-container">
+        <h1 class="login-title">เข้าสู่ระบบ</h1>
 
         <?php if (!empty($error)): ?>
-            <div class="error"><?php echo $error; ?></div>
+            <div class="alert alert-danger" role="alert">
+                <?php echo $error; ?>
+            </div>
         <?php endif; ?>
 
         <form action="<?php echo BASE_URL; ?>/auth/login" method="POST">
-            <div class="form-group">
-                <label for="username">Username or Email</label>
+            <div class="mb-3">
+                <label for="username" class="form-label">ชื่อผู้ใช้หรืออีเมล</label>
                 <input
                     type="text"
+                    class="form-control"
                     id="username"
                     name="username"
                     value="<?php echo $username ?? ''; ?>"
@@ -128,22 +84,28 @@
                 >
             </div>
 
-            <div class="form-group">
-                <label for="password">Password</label>
+            <div class="mb-3">
+                <label for="password" class="form-label">รหัสผ่าน</label>
                 <input
                     type="password"
+                    class="form-control"
                     id="password"
                     name="password"
                     required
                 >
             </div>
 
-            <button type="submit">Login</button>
+            <div class="d-grid">
+                <button type="submit" class="btn btn-primary btn-login">เข้าสู่ระบบ</button>
+            </div>
         </form>
 
         <div class="links">
-            <p>Don't have an account? <a href="<?php echo BASE_URL; ?>/auth/register">Register here</a></p>
+            <p class="mb-0">ยังไม่มีบัญชี? <a href="<?php echo BASE_URL; ?>/auth/register">ลงทะเบียนที่นี่</a></p>
         </div>
     </div>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
